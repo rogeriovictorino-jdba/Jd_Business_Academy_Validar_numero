@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JD Business Academy - Site de Validação</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-4 {
+            margin-bottom: 1rem;
+        }
+
+        .mb-6 {
+            margin-bottom: 1.5rem;
+        }
+
+        .mb-8 {
+            margin-bottom: 2rem;
+        }
+
+        .mb-12 {
+            margin-bottom: 3rem;
+        }
+
+        .mb-16 {
+            margin-bottom: 4rem;
+        }
+
+        .py-4 {
+            padding: 1rem 0;
+        }
+
+        .py-6 {
+            padding: 1.5rem 0;
+        }
+
+        .py-12 {
+            padding: 3rem 0;
+        }
+
+        .py-20 {
+            padding: 5rem 0;
+        }
+
+        .px-6 {
+            padding: 0 1.5rem;
+        }
+
+        .p-6 {
+            padding: 1.5rem;
+        }
+
+        .p-8 {
+            padding: 2rem;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.5rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1f2937;
+        }
+
+        .logo-text p {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .nav {
+            display: none;
+            gap: 2rem;
+        }
+
+        .nav a {
+            color: #374151;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav a:hover {
+            color: #3b82f6;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0f172a 100%);
+            color: white;
+            padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2));
+        }
+
+        .hero-content {
+            position: relative;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero .gradient-text {
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #d1d5db;
+            margin-bottom: 2rem;
+            max-width: 48rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            font-weight: 600;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            transform: scale(1.05);
+        }
+
+        .btn-secondary {
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            background: transparent;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+
+        .section-divider {
+            width: 6rem;
+            height: 4px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            margin: 0 auto 4rem;
+        }
+
+        .about-grid {
+            display: grid;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            space-y: 1.5rem;
+        }
+
+        .about-text p {
+            font-size: 1.125rem;
+            color: #374151;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #eff6ff, #f3e8ff);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feature-card h4 {
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+
+        /* Validation Section */
+        .validation {
+            background: #f9fafb;
+            padding: 5rem 0;
+        }
+
+        .validation-grid {
+            display: grid;
+            gap: 2rem;
+            max-width: 64rem;
+            margin: 0 auto;
+        }
+
+        .validation-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+        }
+
+        .validation-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .validation-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .sdr-icon {
+            background: #dbeafe;
+            color: #3b82f6;
+        }
+
+        .closer-icon {
+            background: #f3e8ff;
+            color: #8b5cf6;
+        }
+
+        .validation-header h4 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1f2937;
+        }
+
+        .validation-header p {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 1.125rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-help {
+            font-size: 0.75rem;
+            color: #6b7280;
+            text-align: center;
+            margin-top: 0.25rem;
+        }
+
+        .validation-result {
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .validation-success {
+            background: #f0fdf4;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        .validation-error {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+
+        .btn-sdr {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-closer {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+            color: white;
+            width: 100%;
+        }
+
+        .validation-info {
+            background: #eff6ff;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 3rem;
+            max-width: 32rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .validation-info h5 {
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+
+        .validation-info p {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        /* Programs Section */
+        .programs {
+            background: white;
+            padding: 5rem 0;
+        }
+
+        .program-card {
+            background: linear-gradient(135deg, #f8fafc, #eff6ff);
+            border-radius: 24px;
+            padding: 3rem;
+            max-width: 64rem;
+            margin: 0 auto;
+        }
+
+        .program-card h4 {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .program-content {
+            font-size: 1.125rem;
+            color: #374151;
+            line-height: 1.8;
+        }
+
+        .program-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .program-cta {
+            text-align: center;
+            margin-top: 2.5rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0f172a;
+            color: white;
+            padding: 4rem 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-logo {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+        }
+
+        .footer-brand h5 {
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+
+        .footer-brand p {
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+
+        .footer-description {
+            color: #d1d5db;
+            margin-bottom: 1rem;
+        }
+
+        .footer h6 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .contact-icon {
+            width: 20px;
+            height: 20px;
+            color: #60a5fa;
+        }
+
+        .contact-item span {
+            color: #d1d5db;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .footer-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #60a5fa;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            color: #9ca3af;
+        }
+
+        /* Responsive Design */
+        @media (min-width: 640px) {
+            .hero-buttons {
+                flex-direction: row;
+                justify-content: center;
+            }
+
+            .hero h2 {
+                font-size: 4rem;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .nav {
+                display: flex;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .validation-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .validation-card {
+                padding: 2rem;
+            }
+
+            .validation-header h4 {
+                font-size: 1.5rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .validation-card {
+                padding: 2rem;
+            }
+        }
+
+        /* Hidden class for responsive elements */
+        .hidden {
+            display: none;
+        }
+
+        .logo-img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="Foto de Perfil do Linkedin 800x800.png" alt="JD Business Academy Logo" class="logo-img">
+                    <div class="logo-text">
+                        <h1>JD Business Academy</h1>
+                        <p>Academia de Négocios</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Validation Section -->
+    <section id="validation" class="validation">
+        <div class="container">
+            <div class="text-center mb-16">
+                <h3 class="section-title">Validação de Números</h3>
+                <p style="font-size: 1.125rem; color: #6b7280; max-width: 32rem; margin: 0 auto;">
+                    Valide se o número de telefone pertence a um profissional autorizado da JD Business Academy
+                </p>
+            </div>
+
+            <div style="max-width: 500px; margin: 0 auto;">
+                <!-- Combined Validation Card -->
+                <div class="validation-card">
+                    <div class="validation-header">
+                        <div class="validation-icon sdr-icon">✅</div>
+                        <div>
+                            <h4>Validação de Número</h4>
+                            <p>Verifique se é um profissional autorizado</p>
+                        </div>
+                    </div>
+                    
+                    <div id="validationForm">
+                        <div class="form-group">
+                            <label class="form-label">Número de Telefone</label>
+                            <input
+                                type="tel"
+                                id="phoneNumber"
+                                class="form-input"
+                                placeholder="(11) 99999-9999"
+                                required
+                            />
+                            <p class="form-help">Digite o número no formato: (11) 99999-9999</p>
+                        </div>
+                        
+                        <div id="validationResult" class="validation-result hidden"></div>
+                        
+                        <button type="button" onclick="validarNumero()" class="btn" style="background: linear-gradient(135deg, #3b82f6, #8b5cf6); color: white; width: 100%;">
+                            ✅ Validar Número
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="validation-info">
+                <h5>Como funciona a validação?</h5>
+                <p>
+                    Digite o número de telefone do profissional que você deseja validar. 
+                    Nosso sistema verificará se o número pertence a um SDR ou Closer autorizado da JD Business Academy.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">
+                        <img src="Foto de Perfil do Linkedin 800x800.png" alt="JD Business Academy Logo" class="logo-img">
+                        <div>
+                            <h5>JD Business Academy</h5>
+                            <p>Formação e Escalabilidade</p>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Transformando empreendedores em líderes empresariais de sucesso através de metodologia inovadora e mentoria especializada.
+                    </p>
+                </div>
+                
+                <div>
+                    <h6>Contato</h6>
+                    <div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📞</div>
+                            <span>(11) 3549-4346</span>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📞</div>
+                            <span>(11) 4230-0014</span>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">✉️</div>
+                            <span>contato@jdbusinessacademy.com.br</span>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <span>Itaim Bibi, São Paulo-SP - Brasil</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h6>Links Rápidos</h6>
+                    <div class="footer-links">
+                        <a href="#about">Sobre</a>
+                        <a href="#validation">Validação</a>
+                        <a href="#programs">Programas</a>
+                        <a href="#contact">Contato</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2025 JD Business Academy. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+          // Função para padronizar números de telefone
+    function standardizePhoneNumber(number) {
+        // Remove todos os caracteres não numéricos
+        let cleaned = number.replace(/\D/g, '');
+        
+        // Remove código do Brasil se presente (55 ou +55)
+        if (cleaned.startsWith('55')) {
+            cleaned = cleaned.substring(2);
+        }
+        
+        // Se o número começar com 0, remove
+        if (cleaned.startsWith('0')) {
+            cleaned = cleaned.substring(1);
+        }
+        
+        return cleaned;
+    }
+
+    // Mapeamento de números para nomes e cargos
+    const professionalData = {
+        // SDRs
+        '951967823': { name: 'Alessandra', role: 'SDR' },
+        '970396542': { name: 'Cris', role: 'SDR' },
+        '965784950': { name: 'Matheus', role: 'SDR' },
+        '951072047': { name: 'Vitor', role: 'SDR' },
+        '51940697': { name: 'Luram', role: 'SDR' },
+        '51967823': { name: 'Alessandra', role: 'SDR' },
+        '51920815': { name: 'Lidia', role: 'SDR' },
+        '51072047': { name: 'Vitor', role: 'SDR' },
+        
+        // Closers
+        '951072297': { name: 'Rafael', role: 'Closer' },
+        '52865583': { name: 'Naty', role: 'Closer' },
+        '51072036': { name: 'Gabriela', role: 'Closer' },
+        '51072044': { name: 'Herbert', role: 'Closer' },
+        '51072553': { name: 'Marcio', role: 'Closer' },
+        '51072297': { name: 'Rafael', role: 'Closer' },
+        
+        // Institucionais
+        '42300014': { department: 'Avisos' },
+        '35494346': { department: 'Comercial' },
+        '975636636': { department: 'Marketing' },
+        '40632129': { department: 'Cs' }
+    };
+
+    // Função para identificar o profissional/departamento
+    function identifyProfessional(phone) {
+        const cleanedPhone = standardizePhoneNumber(phone);
+        
+        // Verifica números com DDD 11 (9 dígitos)
+        if (cleanedPhone.startsWith('11') && cleanedPhone.length === 11) {
+            const numberPart = cleanedPhone.substring(2);
+            return professionalData[numberPart] || null;
+        }
+        
+        // Verifica números sem DDD (8 dígitos)
+        if (cleanedPhone.length === 8 || cleanedPhone.length === 9) {
+            return professionalData[cleanedPhone] || null;
+        }
+        
+        return null;
+    }
+
+    // Função principal de validação
+    function validarNumero() {
+        const phoneInput = document.getElementById('phoneNumber').value;
+        const professional = identifyProfessional(phoneInput);
+        const validationDiv = document.getElementById('validationResult');
+        
+        validationDiv.classList.remove('hidden');
+        
+        if (professional) {
+            if (professional.role === 'SDR') {
+                validationDiv.className = 'validation-result validation-success';
+                validationDiv.innerHTML = `✅ Número válido! Este é o SDR ${professional.name} da JD Business Academy.<br>
+                    <span style="font-size: 0.9em; opacity: 0.9;">Profissional autorizado para atendimento inicial.</span>`;
+            }
+            else if (professional.role === 'Closer') {
+                validationDiv.className = 'validation-result validation-success';
+                validationDiv.innerHTML = `✅ Número válido! Este é o Closer ${professional.name} da JD Business Academy.<br>
+                    <span style="font-size: 0.9em; opacity: 0.9;">Profissional autorizado para fechamento de negócios.</span>`;
+            }
+            else if (professional.department) {
+                validationDiv.className = 'validation-result validation-success';
+                validationDiv.innerHTML = `✅ Este é um número oficial do departamento de ${professional.department} da JD Business Academy.<br>
+                    <span style="font-size: 0.9em; opacity: 0.9;">Contato institucional verificado.</span>`;
+            }
+        } else {
+            validationDiv.className = 'validation-result validation-error';
+            validationDiv.innerHTML = `❌ Número não autorizado!<br>
+                <span style="font-size: 0.9em; opacity: 0.9;">Este número não está registrado como um profissional da JD Business Academy. 
+                Por favor, verifique o número ou entre em contato através dos nossos canais oficiais.</span>`;
+        }
+        
+        // Rolagem suave para o resultado
+        validationDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // Smooth scrolling para links de navegação
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Lista de nomes femininos (podemos adicionar mais conforme necessário)
+const nomesFemininos = ['Alessandra', 'Cris', 'Lidia', 'Gabriela', 'Naty'];
+
+// Função principal de validação
+function validarNumero() {
+    const phoneInput = document.getElementById('phoneNumber').value;
+    const professional = identifyProfessional(phoneInput);
+    const validationDiv = document.getElementById('validationResult');
+    
+    validationDiv.classList.remove('hidden');
+    
+    if (professional) {
+        let artigo = 'o'; // Padrão masculino
+        if (nomesFemininos.includes(professional.name)) {
+            artigo = 'a'; // Feminino
+        }
+
+        if (professional.role === 'SDR') {
+            validationDiv.className = 'validation-result validation-success';
+            validationDiv.innerHTML = `✅ Número válido! Est${artigo} é ${artigo} SDR ${professional.name} da JD Business Academy.<br>
+                <span style="font-size: 0.9em; opacity: 0.9;">Profissional autorizado para atendimento inicial.</span>`;
+        }
+        else if (professional.role === 'Closer') {
+            validationDiv.className = 'validation-result validation-success';
+            validationDiv.innerHTML = `✅ Número válido! Est${artigo} é ${artigo} Closer ${professional.name} da JD Business Academy.<br>
+                <span style="font-size: 0.9em; opacity: 0.9;">Profissional autorizado para fechamento de negócios.</span>`;
+        }
+        else if (professional.department) {
+            validationDiv.className = 'validation-result validation-success';
+            validationDiv.innerHTML = `✅ Este é um número oficial do departamento de ${professional.department} da JD Business Academy.<br>
+                <span style="font-size: 0.9em; opacity: 0.9;">Contato institucional verificado.</span>`;
+        }
+    } else {
+        validationDiv.className = 'validation-result validation-error';
+        validationDiv.innerHTML = `❌ Número não autorizado!<br>
+            <span style="font-size: 0.9em; opacity: 0.9;">Este número não está registrado como um profissional da JD Business Academy.</span>`;
+    }
+    
+    validationDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+    </script>
+</body>
+</html>
